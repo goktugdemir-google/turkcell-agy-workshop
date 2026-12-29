@@ -78,7 +78,10 @@ Check the local Python version in this workspace terminal and confirm you can re
 ### Step 3.1 (10 min) — Discovery & Presales Trap Audit
 #### Prompt 3.1
 ```text
-/grill-me Act as a Senior Google Cloud Presales Architect. Write and run a Python script to inspect sample_kit_list_anatolia_retail.csv—never do arithmetic in prose. First print the exact totals (VM count, Prod vs. Non-Prod count, total vCPU, RAM GB, storage GB) and flag every right-sizing opportunity (low peak CPU/RAM), database modernization candidate, non-prod scheduling opportunity, nightly batch workload, static media storage waste, and Microsoft SQL Server / Windows licensing risk (including Software Assurance / BYOL). Then ask me 4 targeted clarifying questions to lock our sizing assumptions before designing the architecture.
+/grill-me Act as a Senior Google Cloud Presales Architect. Write and run a Python script to inspect sample_kit_list_anatolia_retail.csv—never do arithmetic in prose. 
+First print the exact totals (VM count, Prod vs. Non-Prod count, total vCPU, RAM GB, storage GB) and flag every right-sizing opportunity (low peak CPU/RAM), database modernization candidate, 
+non-prod scheduling opportunity, nightly batch workload, static media storage waste, and Microsoft SQL Server / Windows licensing risk (including Software Assurance / BYOL). 
+Then ask me 4 targeted clarifying questions to lock our sizing assumptions before designing the architecture.
 ```
 *(Suggested answers: Target region `europe-west3`, Checkout DB RTO < 15 min / RPO < 5 min, Open to auditing SQL Server Enterprise vs. Standard + Software Assurance BYOL, Non-Prod weekdays 08:00–20:00 TRT.)*
 
@@ -86,7 +89,8 @@ Check the local Python version in this workspace terminal and confirm you can re
 #### Prompt 3.2
 ```text
 /plan Using our confirmed assumptions, create anatoliacart_architecture_proposal.md containing:
-1. A server-by-server mapping table covering all 16 servers comparing Option A (Rapid Lift & Shift IaaS on Compute Engine in europe-west3) vs. Option B (Right-Sized + Managed Services: Cloud Run, GKE Autopilot, Cloud SQL HA, Memorystore Redis HA, Cloud Storage + Cloud CDN + Filestore Basic, scheduled Non-Prod & ETL).
+1. A server-by-server mapping table covering all 16 servers comparing Option A (Rapid Lift & Shift IaaS on Compute Engine in europe-west3) vs. 
+Option B (Right-Sized + Managed Services: Cloud Run, GKE Autopilot, Cloud SQL HA, Memorystore Redis HA, Cloud Storage + Cloud CDN + Filestore Basic, scheduled Non-Prod & ETL).
 2. Clear architectural justification for workloads kept on Compute Engine (e.g., legacy Windows ERP) and where managed services improve SLA/operations (e.g., Cloud SQL Enterprise Plus HA 99.99% SLA for checkout PostgreSQL).
 3. Landing Zone security (Cloud Armor, HA VPN to Istanbul HQ, Cloud Monitoring) and future portability notes for the planned Google Cloud Türkiye region.
 ```
